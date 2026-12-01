@@ -50,6 +50,17 @@ const ResultModalAction = (props: Props) => {
     },
   );
 
+  // いまテーブルでラベルやアノテーションを表示しているデータセット（Data sources に版を出す）
+  const annotatedNames = [
+    ...new Set(
+      tableHeadList
+        .filter((tablehead) =>
+          tablehead.annotateList.some((annotate) => annotate.checked),
+        )
+        .map((tablehead) => tablehead.name),
+    ),
+  ];
+
   const copyClipboard = async () => {
     NProgress.start();
     const d = await executeQuery({
@@ -242,6 +253,11 @@ const ResultModalAction = (props: Props) => {
               </div>
             )}
           </div>
+
+          <ResultModalDataSources
+            route={props.route}
+            annotatedNames={annotatedNames}
+          />
         </div>
         <div>
           <p className="showing">
