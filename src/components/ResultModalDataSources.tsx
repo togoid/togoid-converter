@@ -1,4 +1,3 @@
-import ReactMarkdown from "react-markdown";
 import useSWR from "swr";
 import useSWRImmutable from "swr/immutable";
 
@@ -7,21 +6,6 @@ type Props = {
   /** いまテーブルでラベルやアノテーションを表示しているデータセット */
   annotatedNames: string[];
 };
-
-const markdownComponents = {
-  a: ({ node, ...props }: any) => (
-    <a {...props} target="_blank" rel="noopener noreferrer" />
-  ),
-  // 1 行の文字列なので、段落の余白を付けない
-  p: ({ node, ...props }: any) => <span {...props} />,
-};
-
-const VersionText = ({ markdown }: { markdown: string | undefined }) =>
-  markdown ? (
-    <ReactMarkdown components={markdownComponents}>{markdown}</ReactMarkdown>
-  ) : (
-    <span className="data_sources__none">No version information</span>
-  );
 
 /**
  * 結果テーブルが使っている ID ペアとアノテーションの元データのバージョンを列挙する
@@ -80,7 +64,7 @@ const ResultModalDataSources = ({ route, annotatedNames }: Props) => {
                 {relationError ? (
                   <span className="data_sources__none">Failed to load</span>
                 ) : relationVersions ? (
-                  <VersionText
+                  <DataSourcesVersionText
                     markdown={
                       hop.key ? relationVersions.get(hop.key) : undefined
                     }
@@ -94,11 +78,13 @@ const ResultModalDataSources = ({ route, annotatedNames }: Props) => {
             <li key={`annotation-${name}`}>
               <strong>{label(name)} annotation</strong>:{" "}
               {!versionedNames.includes(name) ? (
-                <VersionText markdown={undefined} />
+                <DataSourcesVersionText markdown={undefined} />
               ) : annotationError ? (
                 <span className="data_sources__none">Failed to load</span>
               ) : annotationVersions ? (
-                <VersionText markdown={annotationVersions.get(name)} />
+                <DataSourcesVersionText
+                  markdown={annotationVersions.get(name)}
+                />
               ) : (
                 <span className="data_sources__none">Loading…</span>
               )}

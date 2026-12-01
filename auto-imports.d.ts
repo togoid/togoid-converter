@@ -9,6 +9,7 @@
 export {}
 declare global {
   const Activity: typeof import('react').Activity
+  const DataSourcesVersionText: typeof import('./src/components/DataSourcesVersionText').default
   const Datasets: typeof import('./src/components/Datasets').default
   const DatasetsDescription: typeof import('./src/components/DatasetsDescription').default
   const Documents: typeof import('./src/components/Documents').default
@@ -23,6 +24,7 @@ declare global {
   const IdInput: typeof import('./src/components/IdInput').default
   const InformationModal: typeof import('./src/components/InformationModal').default
   const LabelToId: typeof import('./src/components/LabelToId').default
+  const LabelToIdDataSources: typeof import('./src/components/LabelToIdDataSources').default
   const LabelToIdSpecies: typeof import('./src/components/LabelToIdSpecies').default
   const LabelToIdTable: typeof import('./src/components/LabelToIdTable').default
   const LabelToIdThreshold: typeof import('./src/components/LabelToIdThreshold').default
@@ -55,6 +57,7 @@ declare global {
   const executeQuery: typeof import('./src/lib/queries').executeQuery
   const exportCsvTsv: typeof import('./src/lib/util').exportCsvTsv
   const fetchAnnotationVersions: typeof import('./src/lib/dataSources').fetchAnnotationVersions
+  const fetchLabel2idVersions: typeof import('./src/lib/dataSources').fetchLabel2idVersions
   const fetchRelationVersions: typeof import('./src/lib/dataSources').fetchRelationVersions
   const forwardRef: typeof import('react').forwardRef
   const getApiEndpoint: typeof import('./src/lib/apiEndpoint').getApiEndpoint

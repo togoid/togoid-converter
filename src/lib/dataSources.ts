@@ -4,6 +4,7 @@ import axios from "axios";
  * Data sources（変換とアノテーションの元データのバージョン）の取得。
  * 2026-07-22 / 11-09 の打ち合わせの方針:
  * - ID ペアのバージョンは togoid-config の version/relation_version.tsv
+ * - LABEL2ID のラベル辞書のバージョンは version/label2id_version.tsv
  * - アノテーションのバージョンは Grasp の `{dataset}_version { markdown }` をその都度取得する
  * どちらも表示用の Markdown 文字列を返す。
  */
@@ -50,10 +51,14 @@ export const parseVersionTsv = (text: string) => {
   return versions;
 };
 
-export const fetchRelationVersions = async () => {
+/**
+ * togoid-config の version/ の表（名前<TAB>Markdown）を読む。
+ * relation_version.tsv はリレーション名、label2id_version.tsv はデータセット名がキー
+ */
+const fetchVersionTable = async (file: string) => {
   const endpoint = getVersionEndpoint();
   if (!endpoint) return new Map<string, string>();
-  const res = await axios.get<string>(`${endpoint}/relation_version.tsv`, {
+  const res = await axios.get<string>(`${endpoint}/${file}`, {
     responseType: "text",
     // 2026-12 時点で togoid-config の production には version/ がまだ無い。
     // 404 は「バージョン情報がまだ無い」として扱い、エラーにしない
@@ -63,6 +68,14 @@ export const fetchRelationVersions = async () => {
     ? new Map<string, string>()
     : parseVersionTsv(res.data);
 };
+
+/** ID ペアのバージョン（キーはリレーション名） */
+export const fetchRelationVersions = () =>
+  fetchVersionTable("relation_version.tsv");
+
+/** LABEL2ID が使うラベル辞書のバージョン（キーはデータセット名） */
+export const fetchLabel2idVersions = () =>
+  fetchVersionTable("label2id_version.tsv");
 
 /** Grasp に `{dataset}_version` があるデータセットだけを返す（Grasp のフィールド一覧で判定） */
 export const datasetsWithAnnotationVersion = (
