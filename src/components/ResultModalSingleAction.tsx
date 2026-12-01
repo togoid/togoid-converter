@@ -104,6 +104,15 @@ const ResultModalSingleAction = (props: Props) => {
               </div>
             )}
           </div>
+
+          <ResultModalDataSources
+            route={props.route}
+            annotatedNames={tableHeadList
+              .filter((tablehead) =>
+                tablehead.annotateList.some((annotate) => annotate.checked),
+              )
+              .map((tablehead) => tablehead.name)}
+          />
         </div>
         <div>
           <p className="showing">

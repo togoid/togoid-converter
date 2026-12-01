@@ -493,3 +493,50 @@
     }
   }
 }
+
+// Data sources（変換とアノテーションの元データのバージョン）
+.data_sources {
+  margin: 0 0 27px;
+
+  &__toggle {
+    font-family: g.$ff-oswald;
+    font-size: 1.4rem;
+    padding: 4px 12px;
+    border: 1px solid g.$col-249EB3;
+    border-radius: 4px;
+    background: #fff;
+    color: g.$col-249EB3;
+    cursor: pointer;
+
+    &::before {
+      content: '▸ ';
+    }
+
+    &[aria-expanded='true']::before {
+      content: '▾ ';
+    }
+
+    &:focus-visible {
+      outline: 2px solid g.$col-249EB3;
+      outline-offset: 2px;
+    }
+  }
+
+  &__list {
+    margin: 12px 0 0;
+    padding: 12px 16px;
+    list-style: none;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    background: g.$col-FAFAFA;
+
+    a {
+      color: g.$col-0366D6;
+      text-decoration: underline;
+    }
+  }
+
+  &__none {
+    color: g.$col-5A5A5A;
+  }
+}

@@ -9,6 +9,7 @@
 export {}
 declare global {
   const Activity: typeof import('react').Activity
+  const DataSourcesVersionText: typeof import('./src/components/DataSourcesVersionText').default
   const Datasets: typeof import('./src/components/Datasets').default
   const DatasetsDescription: typeof import('./src/components/DatasetsDescription').default
   const Documents: typeof import('./src/components/Documents').default
@@ -23,6 +24,7 @@ declare global {
   const IdInput: typeof import('./src/components/IdInput').default
   const InformationModal: typeof import('./src/components/InformationModal').default
   const LabelToId: typeof import('./src/components/LabelToId').default
+  const LabelToIdDataSources: typeof import('./src/components/LabelToIdDataSources').default
   const LabelToIdSpecies: typeof import('./src/components/LabelToIdSpecies').default
   const LabelToIdTable: typeof import('./src/components/LabelToIdTable').default
   const LabelToIdThreshold: typeof import('./src/components/LabelToIdThreshold').default
@@ -37,6 +39,7 @@ declare global {
   const ResultModalActionTableRow: typeof import('./src/components/ResultModalActionTableRow').default
   const ResultModalActionTableSelect: typeof import('./src/components/ResultModalActionTableSelect').default
   const ResultModalClipboardButton: typeof import('./src/components/ResultModalClipboardButton').default
+  const ResultModalDataSources: typeof import('./src/components/ResultModalDataSources').default
   const ResultModalSingleAction: typeof import('./src/components/ResultModalSingleAction').default
   const Show: typeof import('@preact/signals-react/utils').Show
   const Suspense: typeof import('react').Suspense
@@ -48,19 +51,26 @@ declare global {
   const computed: typeof import('@preact/signals-react').computed
   const createContext: typeof import('react').createContext
   const createRef: typeof import('react').createRef
+  const datasetsWithAnnotationVersion: typeof import('./src/lib/dataSources').datasetsWithAnnotationVersion
   const executeAnnotateQuery: typeof import('./src/lib/queries').executeAnnotateQuery
   const executeCountQuery: typeof import('./src/lib/queries').executeCountQuery
   const executeQuery: typeof import('./src/lib/queries').executeQuery
   const exportCsvTsv: typeof import('./src/lib/util').exportCsvTsv
+  const fetchAnnotationVersions: typeof import('./src/lib/dataSources').fetchAnnotationVersions
+  const fetchLabel2idVersions: typeof import('./src/lib/dataSources').fetchLabel2idVersions
+  const fetchRelationVersions: typeof import('./src/lib/dataSources').fetchRelationVersions
   const forwardRef: typeof import('react').forwardRef
   const getApiEndpoint: typeof import('./src/lib/apiEndpoint').getApiEndpoint
   const getConvertUrlSearchParams: typeof import('./src/lib/queries').getConvertUrlSearchParams
   const getPathStyle: typeof import('./src/lib/util').getPathStyle
+  const getVersionEndpoint: typeof import('./src/lib/dataSources').getVersionEndpoint
   const invokeUnparse: typeof import('./src/lib/util').invokeUnparse
   const joinPrefix: typeof import('./src/lib/util').joinPrefix
   const lazy: typeof import('react').lazy
   const memo: typeof import('react').memo
   const mergePathStyle: typeof import('./src/lib/util').mergePathStyle
+  const parseVersionTsv: typeof import('./src/lib/dataSources').parseVersionTsv
+  const relationKeyOf: typeof import('./src/lib/dataSources').relationKeyOf
   const signal: typeof import('@preact/signals-react').signal
   const sscanf: typeof import('./src/lib/util').sscanf
   const startTransition: typeof import('react').startTransition

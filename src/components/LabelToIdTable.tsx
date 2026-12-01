@@ -280,6 +280,10 @@ const LabelToIdTable = ({
                   Download as TSV
                 </button>
               </div>
+              <LabelToIdDataSources
+                datasetKey={dataset.value.key}
+                datasetLabel={dataset.value.label}
+              />
               <table className="table">
                 <caption className="heading">Showing</caption>
                 <thead>
