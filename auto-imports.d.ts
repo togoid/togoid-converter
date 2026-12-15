@@ -9,6 +9,7 @@
 export {}
 declare global {
   const Activity: typeof import('react').Activity
+  const ConvertErrorNotice: typeof import('./src/components/ConvertErrorNotice').default
   const DataSourcesVersionText: typeof import('./src/components/DataSourcesVersionText').default
   const Datasets: typeof import('./src/components/Datasets').default
   const DatasetsDescription: typeof import('./src/components/DatasetsDescription').default
@@ -49,6 +50,7 @@ declare global {
   const categoryColor: typeof import('./src/lib/setting').categoryColor
   const colorLegendList: typeof import('./src/lib/setting').colorLegendList
   const computed: typeof import('@preact/signals-react').computed
+  const convertError: typeof import('./src/stores/convertError').convertError
   const createContext: typeof import('react').createContext
   const createRef: typeof import('react').createRef
   const datasetsWithAnnotationVersion: typeof import('./src/lib/dataSources').datasetsWithAnnotationVersion
@@ -71,6 +73,7 @@ declare global {
   const mergePathStyle: typeof import('./src/lib/util').mergePathStyle
   const parseVersionTsv: typeof import('./src/lib/dataSources').parseVersionTsv
   const relationKeyOf: typeof import('./src/lib/dataSources').relationKeyOf
+  const runWithConvertErrorNotice: typeof import('./src/lib/runWithConvertErrorNotice').runWithConvertErrorNotice
   const signal: typeof import('@preact/signals-react').signal
   const sscanf: typeof import('./src/lib/util').sscanf
   const startTransition: typeof import('react').startTransition

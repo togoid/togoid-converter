@@ -1,11 +1,12 @@
 const ResultModalClipboardButton = (props: {
   children: string;
-  copyFunction: () => void;
+  /** Resolves to false when nothing was copied */
+  copyFunction: () => void | Promise<void | boolean>;
 }) => {
   const [isShowCopied, setIsShowCopied] = useState(false);
 
   const handleClipboardButton = async () => {
-    await props.copyFunction();
+    if ((await props.copyFunction()) === false) return;
 
     setIsShowCopied(true);
     setTimeout(() => {
