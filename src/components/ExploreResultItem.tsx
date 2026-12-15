@@ -27,26 +27,28 @@ const ExploreResultItem = (props: any) => {
   const handleIdDownload = async (name: string) => {
     const r = getRoutes(name);
     setResultRoute(r);
-    const d = await executeQuery({
-      route: r,
-      ids: props.ids,
-      report: "target",
+    await runWithConvertErrorNotice(async () => {
+      const d = await executeQuery({
+        route: r,
+        ids: props.ids,
+        report: "target",
+      });
+
+      const format = datasetConfig[props.v.name].format?.[0];
+
+      exportCsvTsv(
+        d.results.map((result) => [
+          format
+            ? joinPrefix(result, {
+                key: "id",
+                value: format,
+              })
+            : result,
+        ]),
+        "tsv",
+        "ids.tsv",
+      );
     });
-
-    const format = datasetConfig[props.v.name].format?.[0];
-
-    exportCsvTsv(
-      d.results.map((result) => [
-        format
-          ? joinPrefix(result, {
-              key: "id",
-              value: format,
-            })
-          : result,
-      ]),
-      "tsv",
-      "ids.tsv",
-    );
   };
 
   const openResultModal = async (name: string) => {

@@ -1,7 +1,6 @@
 import useSWRImmutable from "swr/immutable";
 // import useSWR from "swr";
 import copy from "copy-to-clipboard";
-import NProgress from "nprogress";
 
 // 定数
 const previewModeList = [
@@ -61,47 +60,45 @@ const ResultModalAction = (props: Props) => {
     ),
   ];
 
-  const copyClipboard = async () => {
-    NProgress.start();
-    const d = await executeQuery({
-      route: props.route,
-      ids: props.ids,
-      report: previewMode,
-      compact: isCompact,
+  const copyClipboard = () =>
+    runWithConvertErrorNotice(async () => {
+      const d = await executeQuery({
+        route: props.route,
+        ids: props.ids,
+        report: previewMode,
+        compact: isCompact,
+      });
+
+      if (previewMode === "target") {
+        d.results = d.results.map((v) => [v]) as unknown as string[][];
+      }
+
+      const rows = await createExportTable(d.results)!;
+      const text = invokeUnparse(rows, "tsv");
+
+      copy(text, {
+        format: "text/plain",
+      });
     });
 
-    if (previewMode === "target") {
-      d.results = d.results.map((v) => [v]) as unknown as string[][];
-    }
+  const handleExportCsvTsv = (extension: "csv" | "tsv") =>
+    runWithConvertErrorNotice(async () => {
+      const d = await executeQuery({
+        route: props.route,
+        ids: props.ids,
+        report: previewMode,
+        compact: isCompact,
+      });
 
-    const rows = await createExportTable(d.results)!;
-    const text = invokeUnparse(rows, "tsv");
-    NProgress.done();
+      if (previewMode === "target") {
+        d.results = d.results.map((v) => [v]) as unknown as string[][];
+      }
 
-    copy(text, {
-      format: "text/plain",
+      const head = createExportTableHead();
+      const rows = await createExportTable(d.results)!;
+
+      exportCsvTsv([head, ...rows], extension, `result.${extension}`);
     });
-  };
-
-  const handleExportCsvTsv = async (extension: "csv" | "tsv") => {
-    NProgress.start();
-    const d = await executeQuery({
-      route: props.route,
-      ids: props.ids,
-      report: previewMode,
-      compact: isCompact,
-    });
-
-    if (previewMode === "target") {
-      d.results = d.results.map((v) => [v]) as unknown as string[][];
-    }
-
-    const head = createExportTableHead();
-    const rows = await createExportTable(d.results)!;
-    NProgress.done();
-
-    exportCsvTsv([head, ...rows], extension, `result.${extension}`);
-  };
 
   const copyClipboardURL = () => {
     const text = getConvertUrlSearchParams({
